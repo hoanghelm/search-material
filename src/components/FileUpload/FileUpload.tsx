@@ -1,7 +1,6 @@
 import React from 'react';
 import { useDropzone } from 'react-dropzone';
 import {
-  CloudUpload as UploadIcon,
   Description as FileIcon,
   Error as ErrorIcon,
   Close as CloseIcon
@@ -44,7 +43,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileProcessed }) => {
         <input {...getInputProps()} />
 
         <div className={styles.uploadIcon}>
-          <UploadIcon />
+          <img src="/resources/icons/upload.svg" alt="Upload" />
         </div>
 
         <div className={styles.title}>
@@ -91,6 +90,12 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileProcessed }) => {
               className={styles.processButton}
               onClick={processFiles}
               disabled={isProcessing}
+              style={{
+                backgroundImage: isProcessing ? 'none' : 'url(/resources/borders/file-upload-process-btn-background.svg)',
+                backgroundSize: '100% 100%',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat'
+              }}
             >
               {isProcessing ? 'Processing...' : 'Process File'}
             </button>

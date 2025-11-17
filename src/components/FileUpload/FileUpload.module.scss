@@ -10,14 +10,21 @@
 }
 
 .uploadArea {
-  @include upload-border;
   padding: $spacing-xxl $spacing-xl;
   text-align: center;
   cursor: pointer;
-  background: rgba(0, 20, 40, 0.4);
-  backdrop-filter: blur(10px);
   position: relative;
   overflow: visible;
+  border: 2px solid $border-blue;
+  border-radius: $border-radius-lg;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 20, 40, 0.4);
+  backdrop-filter: blur(10px);
+  transition: all $transition-speed $transition-ease;
 
   &::before,
   &::after {
@@ -44,8 +51,8 @@
 
   &.dragActive {
     border-color: lighten($border-blue, 15%);
-    background: rgba($border-blue, 0.05);
-    box-shadow: 0 0 30px rgba($border-blue, 0.3);
+    background: rgba($border-blue, 0.1);
+    box-shadow: 0 0 30px rgba($border-blue, 0.4);
 
     &::before,
     &::after {
@@ -54,7 +61,7 @@
   }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.05);
   }
 }
 
@@ -62,18 +69,15 @@
   width: 48px;
   height: 48px;
   margin: 0 auto $spacing-lg;
-  color: $text-secondary;
-  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  svg {
+  img {
     width: 100%;
     height: 100%;
+    object-fit: contain;
   }
-}
-
-.dragActive .uploadIcon {
-  color: $border-blue;
-  opacity: 1;
 }
 
 .title {
@@ -172,18 +176,33 @@
 }
 
 .processButtonContainer {
-  @include corner-decorations($primary-blue, 12px, 2px);
   position: relative;
   overflow: visible;
 }
 
 .processButton {
-  @include button-primary;
   width: 100%;
   font-size: $font-size-md;
   font-weight: $font-weight-medium;
-  padding: $spacing-md;
+  padding: 32px 64px;
   letter-spacing: 0.5px;
+  color: $text-primary;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-speed $transition-ease;
+  background-color: transparent;
+  min-height: 80px;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: $primary-blue;
+  }
 }
 
 .errorSection {

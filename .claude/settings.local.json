@@ -3,7 +3,11 @@
     "allow": [
       "mcp__figma-remote-mcp__get_design_context",
       "mcp__figma-remote-mcp__get_screenshot",
-      "mcp__figma-remote-mcp__whoami"
+      "mcp__figma-remote-mcp__whoami",
+      "Bash(curl:*)",
+      "Bash(figma_full.json)",
+      "Bash(cat:*)",
+      "Bash(npm install:*)"
     ],
     "deny": [],
     "ask": []

@@ -1,20 +1,13 @@
 import React from 'react';
 import { useDropzone } from 'react-dropzone';
 import {
-  Box,
-  Paper,
-  Typography,
-  Button,
-  LinearProgress,
-  Chip,
-  Stack
-} from '@mui/material';
-import {
   CloudUpload as UploadIcon,
   Description as FileIcon,
-  Error as ErrorIcon
+  Error as ErrorIcon,
+  Close as CloseIcon
 } from '@mui/icons-material';
 import { useFileUpload } from './useFileUpload';
+import styles from './FileUpload.module.scss';
 
 interface FileUploadProps {
   onFileProcessed: (items: any[]) => void;
@@ -39,106 +32,99 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileProcessed }) => {
       'application/vnd.ms-excel': ['.xls']
     },
     maxFiles: 1,
-    maxSize: 10 * 1024 * 1024 // 10MB
+    maxSize: 10 * 1024 * 1024
   });
 
   return (
-    <Box>
-      <Paper
+    <div className={styles.container}>
+      <div
         {...getRootProps()}
-        elevation={isDragActive ? 8 : 2}
-        sx={{
-          p: 4,
-          textAlign: 'center',
-          cursor: 'pointer',
-          border: 2,
-          borderStyle: 'dashed',
-          borderColor: isDragActive ? 'primary.main' : 'grey.300',
-          bgcolor: isDragActive ? 'action.hover' : 'background.paper',
-          transition: 'all 0.2s ease-in-out'
-        }}
+        className={`${styles.uploadArea} ${isDragActive ? styles.dragActive : ''}`}
       >
         <input {...getInputProps()} />
-        
-        <UploadIcon 
-          sx={{ 
-            fontSize: 64, 
-            color: isDragActive ? 'primary.main' : 'grey.400',
-            mb: 2 
-          }} 
-        />
-        
-        <Typography variant="h6" gutterBottom>
-          {isDragActive ? 'Drop your Excel file here' : 'Upload Excel File'}
-        </Typography>
-        
-        <Typography variant="body2" color="text.secondary" paragraph>
-          Drop an Excel file here, or click to select a file
-        </Typography>
-        
-        <Typography variant="caption" color="text.secondary">
-          Supports .xlsx and .xls files up to 10MB
-        </Typography>
-      </Paper>
+
+        <div className={styles.uploadIcon}>
+          <UploadIcon />
+        </div>
+
+        <div className={styles.title}>
+          {isDragActive ? (
+            'Drop your files here'
+          ) : (
+            <>
+              Drag and drop your files here or{' '}
+              <span className={styles.browseLink}>Browse</span>
+            </>
+          )}
+        </div>
+
+        <div className={styles.subtitle}>
+          Support .xlsx and .xls files up to 10MB
+        </div>
+      </div>
 
       {acceptedFiles.length > 0 && (
-        <Box mt={2}>
-          <Typography variant="subtitle2" gutterBottom>
-            Selected Files:
-          </Typography>
-          <Stack spacing={1}>
-            {acceptedFiles.map((file, index) => (
-              <Chip
-                key={index}
-                icon={<FileIcon />}
-                label={`${file.name} (${(file.size / 1024).toFixed(1)} KB)`}
-                onDelete={() => removeFile(index)}
-                color="primary"
-                variant="outlined"
-              />
-            ))}
-          </Stack>
-          
-          <Box mt={2}>
-            <Button
-              variant="contained"
+        <div className={styles.uploadedSection}>
+          <div className={styles.uploadedLabel}>Uploaded File</div>
+
+          {acceptedFiles.map((file, index) => (
+            <div key={index} className={styles.fileChipContainer}>
+              <FileIcon className={styles.fileIcon} />
+              <div className={styles.fileInfo}>
+                <span className={styles.fileName}>{file.name}</span>
+                <span className={styles.fileSize}>
+                  ({(file.size / 1024).toFixed(2)} KB)
+                </span>
+              </div>
+              <button
+                className={styles.deleteButton}
+                onClick={() => removeFile(index)}
+                aria-label="Remove file"
+              >
+                <CloseIcon />
+              </button>
+            </div>
+          ))}
+
+          <div className={styles.processButtonContainer}>
+            <button
+              className={styles.processButton}
               onClick={processFiles}
               disabled={isProcessing}
-              fullWidth
             >
-              {isProcessing ? 'Processing...' : 'Process Excel File'}
-            </Button>
-          </Box>
-        </Box>
+              {isProcessing ? 'Processing...' : 'Process File'}
+            </button>
+          </div>
+        </div>
       )}
 
       {rejectedFiles.length > 0 && (
-        <Box mt={2}>
-          <Typography variant="subtitle2" color="error" gutterBottom>
-            Rejected Files:
-          </Typography>
-          <Stack spacing={1}>
-            {rejectedFiles.map((fileRejection, index) => (
-              <Chip
-                key={index}
-                icon={<ErrorIcon />}
-                label={`${fileRejection.file.name}: ${fileRejection.errors[0]?.message}`}
-                color="error"
-                variant="outlined"
-              />
-            ))}
-          </Stack>
-        </Box>
+        <div className={styles.errorSection}>
+          <div className={styles.errorLabel}>Rejected Files:</div>
+          {rejectedFiles.map((fileRejection, index) => (
+            <div key={index} className={styles.errorChip}>
+              <ErrorIcon className={styles.errorIcon} />
+              <span>
+                {fileRejection.file.name}: {fileRejection.errors[0]?.message}
+              </span>
+            </div>
+          ))}
+        </div>
       )}
 
       {isProcessing && (
-        <Box mt={2}>
-          <LinearProgress variant="determinate" value={progress} />
-          <Typography variant="caption" color="text.secondary" sx={{ mt: 1 }}>
+        <div className={styles.progressSection}>
+          <div className={styles.progressBar}>
+            <div
+              className={styles.progressBarInner}
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <div className={styles.progressText}>
             Processing: {Math.round(progress)}%
-          </Typography>
-        </Box>
+          </div>
+        </div>
       )}
-    </Box>
+    </div>
   );
 };

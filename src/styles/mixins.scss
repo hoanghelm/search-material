@@ -1,0 +1,84 @@
+@import './variables.scss';
+
+@mixin gradient-background {
+  background: linear-gradient(180deg, $primary-gradient-start 0%, $primary-gradient-end 100%);
+}
+
+@mixin glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@mixin corner-decorations($color: $border-blue, $size: $corner-size, $thickness: $corner-thickness) {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: $size;
+    height: $size;
+    border: $thickness solid $color;
+  }
+
+  &::before {
+    top: -$thickness;
+    left: -$thickness;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  &::after {
+    bottom: -$thickness;
+    right: -$thickness;
+    border-left: none;
+    border-top: none;
+  }
+}
+
+@mixin button-primary {
+  background: $primary-blue;
+  color: $text-primary;
+  border: none;
+  border-radius: $border-radius;
+  padding: $spacing-md $spacing-xl;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-speed $transition-ease;
+
+  &:hover:not(:disabled) {
+    background: $primary-blue-hover;
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin upload-border {
+  border: $border-width solid $border-blue;
+  border-radius: $border-radius-lg;
+  transition: all $transition-speed $transition-ease;
+
+  &:hover {
+    border-color: lighten($border-blue, 10%);
+    box-shadow: 0 0 20px rgba($border-blue, 0.3);
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

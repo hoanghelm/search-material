@@ -3,7 +3,6 @@ import {
   Box,
   Container,
   ThemeProvider,
-  createTheme,
   CssBaseline,
   AppBar,
   Toolbar,
@@ -23,38 +22,13 @@ import { ItemCodeLookup } from './components/ItemCodeLookup/ItemCodeLookup';
 import { ItemCodeGenerator } from './components/ItemCodeGenerator/ItemCodeGenerator';
 import { ItemDetailsModal } from './components/ItemDetailsModal/ItemDetailsModal';
 import { ItemManager } from './components/ItemManager/ItemManager';
+import { BackgroundShips } from './components/BackgroundShips/BackgroundShips';
+import { Logo } from './components/Logo/Logo';
 import { useItemManagement } from './hooks/useItemManagement';
 import { ExtractedItem, SearchResult } from './types';
 import { STORAGE_KEYS } from './utils/constants';
 import { StorageService } from './services/StorageService';
-
-const theme = createTheme({
-  palette: {
-    primary: {
-      main: '#1976d2',
-    },
-    secondary: {
-      main: '#dc004e',
-    },
-  },
-  typography: {
-    h4: {
-      fontWeight: 600,
-    },
-    h6: {
-      fontWeight: 600,
-    },
-  },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        root: {
-          textTransform: 'none',
-        },
-      },
-    },
-  },
-});
+import { theme } from './styles/theme';
 
 export default function App() {
   const { items, setItems } = useItemManagement();
@@ -105,16 +79,37 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <SnackbarProvider maxSnack={3}>
-        <Box sx={{ flexGrow: 1 }}>
-          <AppBar position="static" elevation={1}>
+        <Box
+          sx={{
+            minHeight: '100vh',
+            position: 'relative',
+            background: items.length === 0
+              ? 'linear-gradient(180deg, #002244 0%, #000D1A 100%)'
+              : 'inherit'
+          }}
+        >
+          {items.length === 0 && <BackgroundShips />}
+          <AppBar
+            position="static"
+            elevation={0}
+            sx={{
+              background: items.length === 0
+                ? 'transparent'
+                : '#1976d2',
+              position: 'relative',
+              zIndex: 10
+            }}
+          >
             <Toolbar>
-              <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-                Material Search Engine
-              </Typography>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1 }}>
                 <Typography variant="body2" color="inherit">
                   {items.length > 0 && `${items.length} items loaded`}
                 </Typography>
+              </Box>
+              <Box sx={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)' }}>
+                <Logo />
+              </Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                 {items.length > 0 && (
                   <>
                     <Tooltip title="Manage items">
@@ -166,7 +161,19 @@ export default function App() {
               </Box>
             </Toolbar>
           </AppBar>
-          <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+          <Container
+            maxWidth="lg"
+            sx={{
+              mt: items.length === 0 ? 8 : 4,
+              mb: 4,
+              display: items.length === 0 ? 'flex' : 'block',
+              alignItems: items.length === 0 ? 'center' : 'flex-start',
+              justifyContent: items.length === 0 ? 'center' : 'flex-start',
+              minHeight: items.length === 0 ? 'calc(100vh - 200px)' : 'auto',
+              position: 'relative',
+              zIndex: 10
+            }}
+          >
             {items.length === 0 ? (
               <FileUpload onFileProcessed={handleFileProcessed} />
             ) : (
